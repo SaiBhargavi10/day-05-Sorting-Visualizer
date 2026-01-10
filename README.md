@@ -1,49 +1,148 @@
-# Day 5 – Sorting Visualizer (Python)
+🔢 Sorting Algorithm Visualizer (Python + Web GUI)
 
-No external dependencies required.
+A full-stack Sorting Algorithm Visualizer that converts a CLI-based Python sorting program into an interactive Web GUI using Flask (backend) and HTML/CSS/JavaScript (frontend).
 
-## 📌 Overview
-Sorting Algorithm Visualizer is an interactive Python console application that demonstrates how popular sorting algorithms work internally by showing step-by-step comparisons and swaps. This project helps users understand algorithm behavior through real-time visualization and performance metrics.
+This project demonstrates algorithm visualization, frontend–backend integration, and real-world debugging.
 
----
+🚀 Features
 
-## ✨ Features
-- Interactive terminal-based visualization  
-- Bubble Sort and Selection Sort implementations  
-- Step-by-step element comparison and swapping  
-- Adjustable visualization speed  
-- Custom or randomly generated input arrays  
-- Execution time measurement  
-- Comparison and swap count reporting  
-- Summary report for algorithm comparison  
-- Lightweight (no external dependencies)
+Visualize sorting algorithms step-by-step in the browser
 
----
+Backend sorting logic written in Python
 
-### Output
+Interactive Web GUI
 
-==================================================
-        SORTING ALGORITHM VISUALIZER
-        Interactive Console Application
-==================================================
+Supported algorithms:
 
-SORTING SUMMARY REPORT
+Bubble Sort
 
-Algorithm        Comparisons     Swaps     Time(s)
---------------------------------------------------
-Bubble Sort      45              12        0.1342
-Selection Sort   45              9         0.0986
+Selection Sort
 
-Final Sorted Array: [2, 3, 5, 7, 9]
+Real-time bar highlighting during comparisons
 
----
+Clean project structure following industry practices
 
-## 🛠 Technologies Used
-- Python 3  
-- Standard Library Modules: `time`, `os`, `random`
+🧠 Project Evolution
+Stage	Description
+CLI	Python console-based visualizer
+Refactor	Sorting logic converted to generator-based steps
+Backend	Flask API exposes sorting steps
+Frontend	Web GUI renders bars and animations
+Debugging	Fixed state synchronization bug between backend & frontend
+🛠️ Tech Stack
 
----
+Backend
 
-## ▶ How to Run
-```bash
-python sorting_visualizer.py
+Python
+
+Flask
+
+Flask-CORS
+
+Frontend
+
+HTML
+
+CSS
+
+JavaScript (Async/Await, Fetch API)
+
+📁 Project Structure
+sorting-visualizer/
+│
+├── backend/
+│   ├── app.py        # Flask server
+│   └── sorting.py    # Sorting algorithms (Python)
+│
+└── frontend/
+    ├── index.html    # UI
+    ├── style.css     # Styling
+    └── script.js     # Visualization logic
+
+▶️ How to Run the Project
+1️⃣ Start the Backend (Flask)
+cd backend
+python app.py
+
+
+The backend will start at:
+
+http://127.0.0.1:5000
+
+2️⃣ Run the Frontend
+
+Open the following file in your browser:
+
+frontend/index.html
+
+
+(No server required for frontend)
+
+🎮 How to Use
+
+Click Generate Array
+
+Select a sorting algorithm
+
+Click Start
+
+Watch the bars animate as sorting happens
+
+🐛 Major Bug Fixed (Important)
+Issue
+
+The visualizer was not sorting because:
+
+Backend sent snapshots correctly
+
+Frontend did not update its internal state
+
+Fix
+
+Frontend now updates the array on every animation step:
+
+array = step.array;
+
+
+This fix demonstrates real frontend–backend state synchronization debugging.
+
+🧪 Algorithms Explained
+Bubble Sort
+
+Repeatedly swaps adjacent elements if they are in the wrong order
+
+Time Complexity: O(n²)
+
+Selection Sort
+
+Selects the minimum element and places it in the correct position
+
+Time Complexity: O(n²)
+
+🎯 Learning Outcomes
+
+Python algorithm design
+
+Generator-based state visualization
+
+REST API design with Flask
+
+Frontend–backend communication
+
+Debugging real-world synchronization issues
+
+Converting CLI applications to GUI systems
+
+🌱 Future Enhancements
+
+Add Insertion, Merge, and Quick Sort
+
+Speed control slider
+
+Comparison & swap counters
+
+WebSockets for real-time streaming
+
+React-based frontend
+
+Deploy backend + frontend online
